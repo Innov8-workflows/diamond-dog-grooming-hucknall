@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Dog Grooming | Professional Dog Grooming in Hucknall, Nottingham</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; color: #333; }
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; }
+
+        nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.97); box-shadow: 0 2px 20px rgba(0,0,0,0.08); z-index: 1000; }
+        .nav-inner { max-width: 1100px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 700; color: #1a1a2e; }
+        .nav-logo span { color: #e94560; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: #444; font-weight: 600; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: #e94560; }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+        .hamburger span { width: 26px; height: 3px; background: #1a1a2e; border-radius: 2px; }
+
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 120px 24px 80px; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(233,69,96,0.15) 0%, transparent 70%); border-radius: 50%; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 16px; letter-spacing: 2px; }
+        .hero h1 span { color: #e94560; }
+        .hero p { font-size: 1.2rem; font-weight: 300; max-width: 600px; margin: 0 auto 28px; opacity: 0.85; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(233,69,96,0.2); border: 1px solid rgba(233,69,96,0.4); padding: 10px 24px; border-radius: 50px; font-size: 0.95rem; }
+        .stars { color: #ffd700; }
+        .btn { display: inline-block; padding: 14px 36px; background: #e94560; color: #fff; font-weight: 600; text-decoration: none; border-radius: 50px; transition: transform 0.3s, box-shadow 0.3s; margin-top: 24px; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(233,69,96,0.4); }
+
+        section { padding: 80px 24px; }
+        .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 48px; color: #1a1a2e; }
+
+        .services { background: #f7f7fc; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; max-width: 1100px; margin: auto; }
+        .service-card { background: #fff; padding: 36px 28px; border-radius: 16px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.06); transition: transform 0.3s; border-top: 4px solid #e94560; }
+        .service-card:hover { transform: translateY(-4px); }
+        .service-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .service-card h3 { margin-bottom: 10px; color: #1a1a2e; }
+        .service-card p { color: #666; line-height: 1.6; }
+
+        .reviews { background: #fff; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px; max-width: 1100px; margin: auto; }
+        .review-card { background: #f7f7fc; padding: 32px; border-radius: 16px; position: relative; }
+        .review-card::before { content: '\201C'; position: absolute; top: 16px; left: 24px; font-size: 4rem; color: #e94560; opacity: 0.2; font-family: 'Cormorant Garamond', serif; }
+        .review-card .stars { font-size: 1.1rem; display: block; margin-bottom: 12px; }
+        .review-card p { font-style: italic; line-height: 1.7; color: #555; margin-bottom: 12px; padding-top: 8px; }
+        .review-card .reviewer { font-weight: 600; color: #1a1a2e; }
+
+        .about { background: linear-gradient(135deg, #1a1a2e, #0f3460); color: #fff; text-align: center; }
+        .about .section-title { color: #fff; }
+        .about p { max-width: 700px; margin: 0 auto; line-height: 1.8; font-weight: 300; font-size: 1.1rem; }
+
+        .contact { background: #f7f7fc; }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1100px; margin: auto; }
+        .contact-info h3 { color: #1a1a2e; font-size: 1.3rem; margin-bottom: 20px; }
+        .contact-info p { margin-bottom: 14px; line-height: 1.7; color: #555; }
+        .contact-info a { color: #e94560; text-decoration: none; font-weight: 600; }
+        .info-item { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+        .info-icon { font-size: 1.3rem; }
+        .map-container { border-radius: 16px; overflow: hidden; min-height: 350px; }
+        .map-container iframe { width: 100%; height: 100%; min-height: 350px; border: 0; }
+
+        footer { background: #0d0d1a; color: rgba(255,255,255,0.6); text-align: center; padding: 32px 24px; }
+        footer a { color: #e94560; text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; flex-direction: column; padding: 20px 24px; gap: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+            .nav-links.active { display: flex; }
+            .hamburger { display: flex; }
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <div class="nav-logo">Diamond <span>Dog</span> Grooming</div>
+        <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('active')" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Diamond <span>Dog</span> Grooming</h1>
+        <p>Hucknall's trusted dog grooming salon. Friendly, professional, and always treating your dog like our own.</p>
+        <div class="hero-badge">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 rating &bull; 67 reviews
+        </div>
+        <br>
+        <a href="tel:01159708033" class="btn">Call 0115 970 8033</a>
+    </div>
+</section>
+
+<section class="services" id="services">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">&#128704;</div>
+            <h3>Full Groom</h3>
+            <p>Complete wash, dry, and breed-specific cut. We always ask how you want your dog styled &mdash; never presume.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#9986;</div>
+            <h3>Breed-Specific Styling</h3>
+            <p>Expert cuts for all breeds, from Scottish Terriers to Cockapoos. Your dog leaves looking picture-perfect.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#128062;</div>
+            <h3>Bath &amp; Tidy</h3>
+            <p>A thorough wash and tidy trim to keep your dog fresh and comfortable between full grooms.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">&#10024;</div>
+            <h3>Nail &amp; Ear Care</h3>
+            <p>Nail clipping, ear cleaning, and other essential finishing touches for your dog's health.</p>
+        </div>
+    </div>
+</section>
+
+<section class="reviews" id="reviews">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="reviews-grid">
+        <div class="review-card">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <p>"Always manages to fit him in. Very friendly and treat the dogs as they would treat their own. Always ask how I want him cut never presume."</p>
+            <span class="reviewer">Aubrey Brown</span>
+        </div>
+        <div class="review-card">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <p>"Had my stubborn scottish terrier groomed here she went in looking like a grizzly and came out an absolute picture"</p>
+            <span class="reviewer">Joe Lee</span>
+        </div>
+        <div class="review-card">
+            <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <p>"Freddie loves going here, they are patient with him and always give him a good cut, they are very helpful and polite"</p>
+            <span class="reviewer">Keith Davis</span>
+        </div>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">Why Choose Us</h2>
+    <p>With 67 five-star reviews, Diamond Dog Grooming in Hucknall has earned a reputation for friendly, professional service. We treat every dog as we would our own, always consulting with owners to deliver the perfect cut every time.</p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">Visit Us</h2>
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <h3>Contact Details</h3>
+            <div class="info-item">
+                <span class="info-icon">&#128205;</span>
+                <p>9 Storth Ave, Hucknall, Nottingham NG15 7LZ</p>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">&#128222;</span>
+                <p><a href="tel:01159708033">0115 970 8033</a></p>
+            </div>
+            <div class="info-item">
+                <span class="info-icon">&#128336;</span>
+                <div>
+                    <p><strong>Opening Hours</strong></p>
+                    <p>Tuesday &ndash; Saturday: 9:30am &ndash; 5pm</p>
+                    <p>Sunday &ndash; Monday: Closed</p>
+                </div>
+            </div>
+        </div>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2397.5!2d-1.2050!3d53.0389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2s9+Storth+Ave%2C+Hucknall%2C+Nottingham+NG15+7LZ!5e0!3m2!1sen!2suk!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Diamond Dog Grooming. All rights reserved.</p>
+    <p style="margin-top: 8px;">Website by <a href="https://innov8workflows.com" target="_blank">Innov8 Workflows</a></p>
+</footer>
+
+</body>
+</html>
